@@ -1,14 +1,32 @@
 flowchart TD
-  Start[Landing Page]
-  SignUpPage[Sign Up Page]
-  SignInPage[Sign In Page]
-  AuthAPI[Authentication API Endpoint]
-  DashboardPage[Dashboard Page]
-  Start -->|Select Sign Up| SignUpPage
-  Start -->|Select Sign In| SignInPage
-  SignUpPage -->|Submit Credentials| AuthAPI
-  SignInPage -->|Submit Credentials| AuthAPI
-  AuthAPI -->|Success| DashboardPage
-  AuthAPI -->|Error| SignUpPage
-  AuthAPI -->|Error| SignInPage
-  DashboardPage -->|Click Logout| Start
+  Start[Start] --> SignUpPage[Sign Up Page]
+  SignUpPage --> SignUpForm[User Enters Registration Data]
+  SignUpForm --> SignUpAPI[Call API Sign Up]
+  SignUpAPI --> AuthService[Better Auth Service]
+  AuthService --> ORMCreate[Drizzle ORM Create User]
+  ORMCreate --> DBUser[PostgreSQL Store User]
+  DBUser --> AuthSuccess[Return Success]
+  AuthSuccess --> Dashboard[Dashboard Page]
+  Dashboard --> Middleware[Auth Middleware Protects Page]
+
+  Start --> SignInPage[Sign In Page]
+  SignInPage --> SignInForm[User Enters Credentials]
+  SignInForm --> SignInAPI[Call API Sign In]
+  SignInAPI --> AuthService2[Better Auth Service]
+  AuthService2 --> ORMVerify[Drizzle ORM Verify User]
+  ORMVerify --> DBQuery[PostgreSQL Query User]
+  DBQuery --> SessionToken[Return Session Token]
+  SessionToken --> Dashboard
+
+  Start --> ForgotPage[Forgot Password Page]
+  ForgotPage --> ForgotForm[User Enters Email]
+  ForgotForm --> ForgotAPI[Call API Generate Reset Token]
+  ForgotAPI --> TokenDB[PostgreSQL Save Reset Token]
+  TokenDB --> EmailService[Send Reset Email]
+  EmailService --> ResetPage[Reset Password Page]
+  ResetPage --> ResetForm[User Enters New Password]
+  ResetForm --> ResetAPI[Call API Reset Password]
+  ResetAPI --> ORMUpdate[Drizzle ORM Update Password]
+  ORMUpdate --> DBUpdate[PostgreSQL Update Password]
+  DBUpdate --> ResetSuccess[Return Reset Success]
+  ResetSuccess --> SignInPage
