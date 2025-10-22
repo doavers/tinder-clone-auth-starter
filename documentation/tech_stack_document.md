@@ -1,90 +1,108 @@
 # Tech Stack Document
 
-This document explains the key technologies chosen for the **codeguide-starter** project. It’s written in everyday language so anyone—technical or not—can understand why each tool was picked and how it supports the application.
+This document explains the technology choices for the Tinder-Clone Auth Starter in simple, everyday language. It covers how each part works together to give you a fast, secure, and easy-to-extend foundation for your Tinder-like application.
 
-## 1. Frontend Technologies
-The frontend is everything the user sees and interacts with. For this project, we’ve used:
+## Frontend Technologies
+
+We chose these tools to build a smooth, responsive user interface that developers and non-technical people alike can understand and use:
 
 - **Next.js (App Router)**
-  - A React framework that makes page routing, server-side rendering, and API routes very simple.
-  - Enhances user experience by pre-rendering pages on the server or at build time, leading to faster initial load.
-- **React 18**
-  - The underlying library for building user interfaces with reusable components.
-  - Provides a smooth, interactive experience thanks to its virtual DOM and modern hooks.
-- **TypeScript**
-  - A superset of JavaScript that adds types (labels for data).
-  - Helps catch errors early during development and makes the code easier to maintain.
-- **CSS (globals.css & theme.css)**
-  - **globals.css** applies base styles (fonts, colors, resets) across the entire app.
-  - **dashboard/theme.css** defines the look and feel specific to the dashboard area.
-  - This separation keeps styles organized and avoids accidental style conflicts.
+  - Provides file-based routing, server-side rendering (SSR), and integrated API routes.
+  - Lets pages load faster by pre-rendering content on the server.
+- **React 19**
+  - The core library for building interactive UI components (like buttons, forms, and cards).
+- **Tailwind CSS v4**
+  - A utility-first CSS framework that speeds up styling by using small, reusable classes (for colors, spacing, typography).
+- **Radix UI Primitives & shadcn/ui**
+  - Ready-made, accessible UI components (modals, dropdowns, dialogs) that ensure a consistent look and feel.
+- **Lucide Icons**
+  - A comprehensive set of vector icons to visually enhance buttons, tabs, and navigation.
+- **next-themes**
+  - Enables easy dark mode support, letting users switch between light and dark themes seamlessly.
+- **react-hook-form & Zod (Client-side validation)**
+  - Helps you build forms with instant validation feedback (e.g., proper email format, password strength) before data even reaches the server.
+- **Zustand (Optional State Management)**
+  - A lightweight library for managing client-side state (user profiles, matches, chat messages) in a predictable way.
+- **react-tinder-card**
+  - A specialized library for swipe gestures, giving you ready-to-use mechanics for the swipe interface.
 
-By combining these tools, we have a clear structure (Next.js folders for pages and layouts), safer code (TypeScript), and flexible styling with vanilla CSS.
+## Backend Technologies
 
-## 2. Backend Technologies
-The backend handles data, user accounts, and the logic behind the scenes. Our choices here are:
+The backend powers authentication, data storage, and business logic. Here's what we use:
 
 - **Next.js API Routes**
-  - Allows us to write server-side code (`route.ts` files) alongside our frontend in the same project.
-  - Runs on Node.js, so we can handle requests like sign-up, sign-in, and data fetching in one place.
+  - Lets you set up REST-style endpoints directly in your Next.js project under `app/api/`.
+- **Better Auth**
+  - A battle-tested library handling email/password signup, login, logout, session management, and protected routes.
+- **PostgreSQL**
+  - A reliable relational database for storing users, profiles, swipes, matches, and messages.
+- **Drizzle ORM**
+  - Provides a type-safe way to define database schemas and run queries in TypeScript.
+- **Drizzle Kit (Migrations)**
+  - Manages database schema changes over time, ensuring safe updates as you add new features.
+- **Zod (Server-side validation)**
+  - Validates incoming data at each API endpoint, preventing bad or malicious input from corrupting your database.
 - **Node.js Runtime**
-  - The JavaScript environment on the server that executes our API routes.
-- **bcrypt** (npm package)
-  - A library for hashing passwords securely before storing them.
-  - Ensures that even if someone got access to our data, raw passwords aren’t visible.
-- **(Optional) NextAuth.js or JWT**
-  - While this starter kit shows a custom authentication flow, it can easily integrate services like NextAuth.js for email-based login or JWT (JSON Web Tokens) for stateless sessions.
+  - The underlying JavaScript environment that executes your Next.js backend code.
 
-These components work together to receive user credentials, verify or store them securely, manage sessions or tokens, and deliver protected data back to the frontend.
+## Infrastructure and Deployment
 
-## 3. Infrastructure and Deployment
-Infrastructure covers where and how we host the app, as well as how changes get delivered:
+These tools and setup choices make development consistent, deployment simple, and the system reliable:
 
+- **Docker**
+  - Provides a consistent local environment for PostgreSQL (and, if needed, other services). Just run `docker-compose up` and you’re ready.
+- **Vercel**
+  - Our primary hosting platform, optimized for Next.js apps, offering automatic scaling, global CDN, and zero-configuration deployments.
 - **Git & GitHub**
-  - Version control system (Git) and remote hosting (GitHub) keep track of all code changes and allow team collaboration.
-- **Vercel (or Netlify)**
-  - A popular hosting service optimized for Next.js, with one-click deployments and global content delivery.
-  - Automatically rebuilds and deploys the site whenever code is pushed to the main branch.
+  - Version control and collaboration. Track every change, review code with pull requests, and roll back if needed.
 - **GitHub Actions (CI/CD)**
-  - Automates tasks like linting (ESLint), formatting (Prettier), and running any tests you add.
-  - Ensures that only clean, tested code goes live.
+  - Automate linting, formatting, and tests on every commit, so your main branch always stays healthy.
+- **ESLint & Prettier**
+  - Enforce consistent code style and catch common mistakes early.
+- **Environment Variables**
+  - Securely manage sensitive data (database URLs, API keys, auth secrets) outside of your code.
 
-Together, these tools provide a reliable, scalable setup where every code change is tested and deployed quickly, with minimal manual work.
+## Third-Party Integrations
 
-## 4. Third-Party Integrations
-While this starter kit is minimal by design, it already includes or can easily add:
+We rely on trusted services to extend functionality without reinventing the wheel:
 
-- **bcrypt**
-  - For secure password hashing (included as an npm dependency).
-- **NextAuth.js** (optional)
-  - A full-featured authentication library supporting email/password, OAuth, and more.
-- **Sentry or LogRocket** (optional)
-  - For real-time error tracking and performance monitoring in production.
+- **Email Service (e.g., Resend or SendGrid)**
+  - Sends transactional emails (account verification, password reset links) securely and reliably.
+- **Pusher or WebSocket Service**
+  - Enables real-time chat and match notifications between users, creating a dynamic, live experience.
 
-These integrations help extend the app’s capabilities without building every feature from scratch.
+## Security and Performance Considerations
 
-## 5. Security and Performance Considerations
-We’ve baked in several measures to keep users safe and the app running smoothly:
+We’ve incorporated best practices to keep user data safe and ensure the app stays snappy:
 
-Security:
-- Passwords are never stored in plain text—bcrypt hashes them with a random salt.
-- API routes can implement CSRF protection and input validation to block malicious requests.
-- Session tokens or cookies are marked secure and HttpOnly to prevent theft via JavaScript.
+- **Secure Authentication**
+  - Better Auth manages salted + hashed passwords and session cookies, preventing unauthorized access.
+  - Protected routes and middleware ensure only logged-in users can access core screens (swipe, chat).
+- **Data Validation**
+  - Zod schemas on both client and server block malformed or malicious input (invalid email, too short password).
+- **Environment Isolation**
+  - Docker keeps your development database separate from production, reducing accidental data loss or leaks.
+- **HTTPS & TLS**
+  - Vercel provides SSL certificates by default, ensuring all data in transit is encrypted.
+- **Server-Side Rendering & Caching**
+  - Next.js renders static parts (like user profile cards) on the server for speed, while interactive parts run on the client.
+- **Code Splitting & Lazy Loading**
+  - Breaks the app into smaller bundles so users only download what they need, improving initial load times.
 
-Performance:
-- Server-side rendering (SSR) and static site generation (SSG) in Next.js deliver pages faster.
-- Code splitting and lazy-loaded components ensure users only download what they need.
-- Global CSS and theme files are small and cached by the browser for quick repeat visits.
+## Conclusion and Overall Tech Stack Summary
 
-These strategies work together to give users a fast, secure experience every time.
+In summary, this Tinder-Clone Auth Starter brings together a modern, battle-tested collection of technologies that balance developer productivity, user experience, security, and scalability:
 
-## 6. Conclusion and Overall Tech Stack Summary
-In building **codeguide-starter**, we chose technologies that:
+- **Frontend**: Next.js (App Router) + React 19 + Tailwind CSS + Radix UI + shadcn/ui + Lucide Icons + next-themes
+- **Backend**: Next.js API Routes + Better Auth + PostgreSQL + Drizzle ORM (+ Migrations) + Zod
+- **Infrastructure**: Docker + Vercel + GitHub + GitHub Actions + ESLint & Prettier + Environment Variables
+- **Integrations**: Email service (Resend/SendGrid) + real-time chat (Pusher/WebSockets)
 
-- Align with modern web standards (Next.js, React, TypeScript).
-- Provide a clear, file-based project structure for rapid onboarding.
-- Offer built-in support for server-side rendering, API routes, and static assets.
-- Emphasize security through password hashing, session management, and safe defaults.
-- Enable easy scaling and future enhancements via modular code and optional integrations.
+This stack aligns perfectly with your goals:
 
-This stack strikes a balance between simplicity for newcomers and flexibility for experienced teams. It accelerates development of a secure authentication flow and a polished dashboard, while leaving room to plug in databases, test suites, and advanced features as the project grows.
+- Rapid setup and development of login, registration, and password reset flows
+- Secure handling of user data and sessions
+- A polished, responsive UI with dark mode support
+- A clear, modular foundation ready for features like swiping, matching, and real-time messaging
+
+By following this Tech Stack, you’ll have a reliable, maintainable, and extensible foundation for building your full-fledged Tinder-style application.

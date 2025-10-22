@@ -30,8 +30,27 @@ export default function SignInPage() {
             });
 
             if (result.error) {
-                setError(result.error.message || "Sign in failed");
+                // Provide more specific error messages
+                let errorMessage = "Sign in failed";
+                if (result.error.message) {
+                    if (result.error.message.includes("Invalid")) {
+                        errorMessage = "Invalid email or password";
+                    } else if (result.error.message.includes("not found")) {
+                        errorMessage = "No account found with this email address";
+                    } else if (result.error.message.includes("password")) {
+                        errorMessage = "Incorrect password";
+                    } else if (result.error.message.includes("verified")) {
+                        errorMessage = "Please verify your email address before signing in";
+                    } else {
+                        errorMessage = result.error.message;
+                    }
+                }
+                setError(errorMessage);
             } else {
+                // Reset form on successful signin
+                setEmail("");
+                setPassword("");
+                setError("");
                 router.push("/dashboard");
             }
         } catch (err) {
@@ -91,6 +110,14 @@ export default function SignInPage() {
                                 "Sign In"
                             )}
                         </Button>
+                        <div className="text-center">
+                            <Link
+                                href="/forgot-password"
+                                className="text-sm text-primary hover:underline"
+                            >
+                                Forgot your password?
+                            </Link>
+                        </div>
                     </form>
                 </CardContent>
                 <CardFooter className="text-center">

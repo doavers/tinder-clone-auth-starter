@@ -59,8 +59,25 @@ export default function SignUpPage() {
             });
 
             if (result.error) {
-                setError(result.error.message || "Sign up failed");
+                // Provide more specific error messages
+                let errorMessage = "Sign up failed";
+                if (result.error.message) {
+                    if (result.error.message.includes("already exists") || result.error.message.includes("duplicate")) {
+                        errorMessage = "An account with this email address already exists";
+                    } else if (result.error.message.includes("password")) {
+                        errorMessage = "Password does not meet the requirements";
+                    } else if (result.error.message.includes("email")) {
+                        errorMessage = "Invalid email address format";
+                    } else if (result.error.message.includes("name")) {
+                        errorMessage = "Name is required and must be at least 2 characters";
+                    } else {
+                        errorMessage = result.error.message;
+                    }
+                }
+                setError(errorMessage);
             } else {
+                // Reset form on successful signup
+                form.reset();
                 router.push("/dashboard");
             }
         } catch (err) {
@@ -157,6 +174,9 @@ export default function SignUpPage() {
                                             </div>
                                         </FormControl>
                                         <FormMessage />
+                                        <p className="text-xs text-muted-foreground mt-1">
+                                            Must be at least 8 characters with uppercase, lowercase, and numbers
+                                        </p>
                                     </FormItem>
                                 )}
                             />
